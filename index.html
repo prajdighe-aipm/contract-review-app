@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contract Review</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7z"/><path d="M14 3v4h4M9 13l2 2 4-4"/></svg>
+      </span>
+      <h1>Contract Review</h1>
+    </div>
+    <div class="status" id="status" aria-live="polite">
+      <span class="status-dot"></span>
+      <span id="statusText">No contract loaded</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel" id="contractPanel" aria-labelledby="contractTitle">
+      <div class="panel-header">
+        <div class="panel-heading">
+          <h2 id="contractTitle">Contract</h2>
+          <div class="file-meta">
+            <span class="file-name" id="fileName">No file selected</span>
+            <span class="file-size" id="fileSize"></span>
+          </div>
+        </div>
+        <div class="file-actions" id="fileActions" hidden>
+          <button type="button" class="button-secondary" id="replaceButton">Replace</button>
+          <button type="button" class="button-quiet" id="removeButton">Remove</button>
+        </div>
+      </div>
+
+      <p class="error" id="uploadError" role="alert" hidden></p>
+
+      <div class="contract-body">
+        <button type="button" class="dropzone" id="dropzone">
+          <span class="dropzone-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M12 18v-6M9.5 14.5 12 12l2.5 2.5"/></svg>
+          </span>
+          <span class="dropzone-title">Drop a PDF contract here</span>
+          <span class="dropzone-hint">or click to choose a file</span>
+        </button>
+        <iframe class="viewer" id="viewer" title="Contract preview" hidden></iframe>
+      </div>
+
+      <input type="file" id="fileInput" accept="application/pdf,.pdf" aria-label="Upload a PDF contract" hidden>
+    </section>
+
+    <section class="panel" aria-labelledby="chatTitle">
+      <div class="panel-header">
+        <div class="panel-heading">
+          <h2 id="chatTitle">Chat</h2>
+        </div>
+      </div>
+
+      <div class="messages" id="messages" role="log" aria-label="Conversation" tabindex="0">
+        <div class="empty" id="emptyState">
+          <p class="empty-title">Ask about your contract</p>
+          <p class="empty-hint">Try one of these to get started.</p>
+          <div class="chips">
+            <button type="button" class="chip">What is the termination clause?</button>
+            <button type="button" class="chip">Are there late payment penalties?</button>
+            <button type="button" class="chip">Summarize the key obligations</button>
+          </div>
+        </div>
+      </div>
+
+      <form class="composer" id="chatForm">
+        <textarea id="chatInput" rows="1" placeholder="Ask a question" aria-label="Your question"></textarea>
+        <button type="submit" class="button-primary" id="sendButton" disabled>Send</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

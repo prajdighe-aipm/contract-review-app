@@ -1,0 +1,499 @@
+:root {
+  --navy: #0b1f3a;
+  --navy-2: #1b3558;
+  --orange: #f26b1d;
+  --orange-hover: #ff8238;
+  --orange-text: #b84a06;
+  --orange-soft: #ffe3d0;
+  --bg: #eef1f6;
+  --surface: #ffffff;
+  --text: #0b1f3a;
+  --muted: #4a5b78;
+  --border: #d3dae6;
+  --border-strong: #8795ad;
+  --viewer: #dde3ec;
+  --error: #a32a1f;
+  --error-soft: #fbeae8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* each panel scrolls on its own, never the page */
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+button,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
+/* Top bar */
+
+.topbar {
+  flex: none;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 32px;
+  background: var(--navy);
+  border-bottom: 3px solid var(--orange);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--orange);
+  color: var(--navy);
+}
+
+.topbar h1 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 14px;
+  color: #c9d4e5;
+}
+
+.status-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6b7f9f;
+}
+
+.status.loaded .status-dot {
+  background: var(--orange);
+}
+
+#statusText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Layout: two panels, always side by side */
+
+.layout {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 24px;
+  padding: 24px 32px 32px;
+}
+
+.panel {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.panel-header {
+  flex: none;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.panel-heading {
+  min-width: 0;
+}
+
+h2 {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Contract panel */
+
+.file-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.file-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.file-size {
+  flex: none;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.file-actions {
+  flex: none;
+  display: flex;
+  gap: 4px;
+}
+
+.button-secondary,
+.button-quiet {
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.button-secondary {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--navy);
+}
+
+.button-quiet {
+  border: 0;
+  background: none;
+  color: var(--orange-text);
+}
+
+.button-secondary:hover,
+.button-quiet:hover {
+  background: var(--bg);
+}
+
+.error {
+  flex: none;
+  margin: 16px 20px 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--error-soft);
+  color: var(--error);
+  font-size: 14px;
+}
+
+.contract-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  background: var(--viewer);
+}
+
+.dropzone {
+  flex: 1;
+  margin: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 2px dashed var(--border-strong);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.dropzone-icon {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--orange);
+}
+
+.dropzone-title {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.dropzone-hint {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.dropzone:hover,
+.dragging .dropzone {
+  border-color: var(--orange);
+  background: var(--surface);
+}
+
+.viewer {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+}
+
+/* Lets the page, not the PDF viewer, receive a dropped replacement file. */
+.dragging .viewer {
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+/* Chat panel */
+
+.messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+}
+
+.messages:focus-visible {
+  outline-offset: -2px;
+}
+
+.empty {
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.empty-title {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.empty-hint {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.chips {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+  max-width: 320px;
+}
+
+.chip {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 14px;
+  text-align: left;
+}
+
+.chip:hover {
+  border-color: var(--orange);
+  background: var(--orange-soft);
+}
+
+.message {
+  max-width: 85%;
+  padding: 10px 14px;
+  font-size: 15px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.message.user {
+  align-self: flex-end;
+  border-radius: 14px 14px 4px 14px;
+  background: var(--navy);
+  color: #ffffff;
+}
+
+.message.assistant {
+  align-self: flex-start;
+  border-radius: 14px 14px 14px 4px;
+  border-left: 3px solid var(--orange);
+  background: var(--bg);
+}
+
+.composer {
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 16px 20px 20px;
+  border-top: 1px solid var(--border);
+}
+
+.composer textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  max-height: 160px;
+  padding: 10px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 15px;
+  resize: none;
+}
+
+.composer textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.button-primary {
+  height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--orange);
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.button-primary:hover {
+  background: var(--orange-hover);
+}
+
+.button-primary:disabled {
+  background: var(--border);
+  color: var(--muted);
+  cursor: default;
+}
+
+/* Small screens: tighter spacing, panels still side by side until too narrow */
+
+@media (max-width: 900px) {
+  .topbar {
+    padding: 0 16px;
+  }
+
+  .layout {
+    gap: 12px;
+    padding: 12px 16px 16px;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    overflow: auto;
+    height: auto;
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 60vh 70vh;
+  }
+}
+
+/* Assistant answers: response, citations, reasoning */
+
+.message.assistant.pending {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.message.assistant.notice {
+  border-left-color: var(--orange-text);
+  background: var(--orange-soft);
+}
+
+.message.assistant .answer {
+  white-space: pre-wrap;
+}
+
+.detail-label {
+  margin-top: 14px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.citations {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.citations li {
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.reasoning {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--muted);
+}
